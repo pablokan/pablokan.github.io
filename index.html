@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo Kan · Proyectos y apuntes</title>
-<meta name="description" content="Proyectos de Pablo Kan. Un laboratorio de desarrollo con Herdr, apuntes de Python y el sitio del Secundario Tecnológico Ada Byron.">
+<title>pablokan</title>
+<meta name="description" content="Proyectos de pablokan. Un laboratorio de desarrollo con Herdr, apuntes de Python y un borrador del sitio del Secundario Tecnológico Ada Byron.">
 <link rel="icon" href="herdr/assets/kan.svg?v=vs4">
 <style>
 @font-face{font-family:Adwaita;src:url(herdr/assets/AdwaitaSans-Regular.ttf);font-weight:100 900;font-display:swap}
@@ -18,9 +18,8 @@ a{color:inherit;text-decoration:none}
 header a{gap:6px;font-size:14px;color:#bec9cc}
 a:hover,a:focus-visible{color:#64efc0}
 h1{font-size:clamp(46px,8.6vw,86px);font-weight:610;line-height:1;letter-spacing:-.067em;margin:0 0 18px -.045em}
-h1 span{color:#64efc0}
+h1::after{content:".";color:#64efc0}
 p{margin:0;color:#acb7bd}
-main>p{font-size:clamp(17px,2.5vw,21px);letter-spacing:-.02em}
 nav{margin-top:clamp(38px,7vh,74px);border-top:1px solid #2a3338}
 nav a{border-bottom:1px solid #2a3338;padding:26px 0;gap:clamp(15px,3vw,28px)}
 nav svg{width:40px;height:40px;color:var(--ink);flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -35,8 +34,7 @@ nav a:hover span{transform:translate(3px,-3px);color:inherit}
 <body>
 <main>
 <header><img src="herdr/assets/kan.svg?v=vs4" alt=""><a href="https://github.com/pablokan">GitHub <span aria-hidden="true">↗</span></a></header>
-<h1>Pablo Kan<span>.</span></h1>
-<p>Mis proyectos y apuntes de programación.</p>
+<h1>pablokan</h1>
 <nav aria-label="Proyectos y apuntes">
 <a href="herdr/" style="--ink:#64efc0">
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 23Q8 22 12 15T21 13T30 18T38 12M2 28Q8 27 12 20T21 18T30 23T38 17M2 33Q8 32 12 25T21 23T30 28T38 22"/><circle cx="29" cy="8" r="3"/></svg>
@@ -48,7 +46,7 @@ nav a:hover span{transform:translate(3px,-3px);color:inherit}
 </a>
 <a href="web-ada-byron/" style="--ink:#ffae8d">
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 15 18-10 18 10H2zm5 4v11m8-11v11m10-11v11m8-11v11M4 30h32M2 35h36"/></svg>
-<div><strong>Ada Byron</strong><p>Sitio del Secundario Tecnológico Ada Byron de Río Cuarto.</p></div><span aria-hidden="true">↗</span>
+<div><strong>Ada Byron</strong><p>Un borrador del sitio de nuestro colegio secundario</p></div><span aria-hidden="true">↗</span>
 </a>
 </nav>
 </main>
