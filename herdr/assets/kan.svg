@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="#61efc0"><path d="M2 6h6v24H2zm9 0h6v9L26 6h8L22 18l12 12h-8l-9-9v9h-6z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" role="img" aria-label="Pablo Kan">
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2=".16">
+      <stop stop-color="#b17c42"/>
+      <stop offset=".28" stop-color="#dda965"/>
+      <stop offset=".58" stop-color="#ffda99"/>
+      <stop offset=".81" stop-color="#e2b272"/>
+      <stop offset="1" stop-color="#b78145"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mini { display: none }
+    @media (max-width: 23px) {
+      .full { display: none }
+      .mini { display: inline }
+    }
+  </style>
+  <g class="full" fill="url(#oro)">
+    <path d="M14 148 52 2H60L152 134H134L60 28 38 119H72L78 127H36L33 140H87L93 148Z"/>
+    <path d="M64 96H82L156 202 183 104H138L132 96H203L170 214H146Z"/>
+  </g>
+  <path class="mini" fill="#efbf7c" d="M5 149 46 3H62L154 135H126L61 43 37 132H76L88 149ZM61 85H89L155 177 177 104H145L132 85H210L172 213H151Z"/>
+</svg>
