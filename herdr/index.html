@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Un recorrido interactivo por Herdr App, cinco arneses de IA y una memoria compartida con Engram.">
+<title>Herdr · Síntesis — Pablo Kan</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/kan.svg">
+<script defer src="data.js"></script><script defer src="report.js"></script><script defer src="app.js"></script><script defer src="terrain.js"></script>
+<link rel="stylesheet" href="sintesis.css"><script defer src="sintesis.js"></script>
+<header><div class="wrap bar">
+<a class="brand" href="../" aria-label="Pablo Kan · Volver a la portada"><img src="assets/kan.svg" alt="">pablokan</a>
+<nav id="nav"><a href="#arneses">La red</a><a href="#hibrido">KommR</a><a href="#espacios">Espacios</a><a href="#experimento">Experimento</a><a href="#balance">Balance</a><a class="tech" href="#historia">Historia</a><a class="tech" href="#config">Config</a></nav>
+<div id="modes" aria-label="Modo de lectura" role="group"><button>Resumen</button><button>Técnico</button></div>
+<button class="outline" id="keys" title="Buscar atajos (?)" aria-label="Buscar atajos"><i data-i="keyboard"></i></button>
+<button id="menu" aria-label="Menú" aria-expanded="false"><i data-i="menu"></i></button>
+</div><div id="progress"></div></header>
+<main>
+<section id="inicio">
+<div class="hero wrap">
+<div class="copy">
+<div class="eyebrow"><b></b> Síntesis interactiva <em>/</em> <time>28 dic 2026</time></div>
+<h1>Herdr<span>.</span></h1>
+<h2>Cinco arneses. <span>Una memoria.</span></h2>
+<p>Cómo coordino cinco agentes de IA en Herdr App, reparto el trabajo y conservo las decisiones en Engram.</p>
+<div class="actions"><a href="#arneses" class="primary">Explorar la red <i data-i="down"></i></a><a href="#hibrido"><i data-i="play"></i> Neon + DeepSeek</a></div>
+</div>
+<div class="terrain" aria-label="Mapa interactivo de los cinco arneses"><canvas aria-hidden="true"></canvas><div id="points"></div></div>
+<button id="motion" aria-label="Pausar animación"></button>
+</div>
+<div class="wrap" id="stats"></div>
+</section>
+<section class="chapter wrap" id="arneses">
+<div class="label">01 <b></b> La red</div>
+<h2>Qué viaja entre arneses<span>.</span></h2>
+<p class="lead">Cada arnés abre su propia conversación. Los cinco consultan las mismas reglas y la memoria de Engram. Con <code>hc</code> pueden pasarse encargos entre terminales. Elegí una línea para seguir su recorrido.</p>
+<div class="network">
+<div id="lines"></div><div id="rail"></div>
+<div id="exchange" aria-live="polite"></div>
+</div>
+<p class="source">El plano cuenta paneles con arnés y excluye las dos shells. · Engram #157, #188, #234 · AGENTS.md · herdr-app ls</p>
+<div id="detail"><div class="technical-heading"><h3>Arnés por arnés</h3><button id="inspect">Comparar las seis capas ↗</button></div>
+<div class="rack"><div id="agents"></div><article id="profile" aria-live="polite"></article></div>
+</div><div class="memory tech"><div><i data-i="db"></i>Engram</div><code>engram mcp --tools=agent</code><i data-i="arrow"></i><code>~/.engram/engram.db</code></div>
+<div class="three tech">
+<div><h3>01 &nbsp; Buscar</h3>Al empezar una tarea importante, consulto con pocas palabras en todos los proyectos. Una decisión puede haber quedado bajo un nombre anterior.</div>
+<div><h3>02 &nbsp; Contrastar</h3>Leo el recuerdo completo, las reglas del proyecto y el estado de Git. Cada arnés tiene su conversación. Compartir memoria no sincroniza los chats.</div>
+<div><h3>03 &nbsp; Dejar registro</h3>Guardo decisiones difíciles de reconstruir, sus motivos y los pendientes. En un cambio de manos, el archivo de relevo señala dónde seguir.</div>
+</div>
+<div id="matrixPanel" class="tech">
+<h3>Cinco arneses, seis capas</h3>
+<p>Elegí una celda para consultar el mecanismo y el archivo que lo configura.</p>
+<div id="matrix"></div><article id="cell" aria-live="polite"></article>
+<p class="source">Fuentes · Configuración local · Engram #157, #220, #233 · Matriz de Antigravity</p>
+</div>
+<div class="cases"><button data-story="0"><small>01 / KommX</small>Relevo entre arneses<i data-i="play"></i></button><button data-story="1"><small>02 / Commander</small>Revisión cruzada<i data-i="play"></i></button></div>
+</section>
+<section class="chapter wrap" id="hibrido">
+<div class="label">02 <b></b> Arquitectura híbrida · KommR</div>
+<h2>Neon diseña<span>.</span> DeepSeek escribe<span>.</span></h2>
+<p class="lead">Dos pestañas en la misma carpeta y un solo editor. En el gestor de archivos KommR, Neon coordina desde Antigravity con Google AI Pro. DeepSeek implementa desde OpenCode Go. Así reparto el consumo entre dos suscripciones y evito llamar a Neon por API.</p>
+<div class="pilot">
+<div class="duo"><div><img src="assets/antigravity.svg" alt=""><small>Antigravity · Agy</small><h3>Neon Medium</h3><p>Planificación y revisión</p></div>
+<div class="bridge"><span>hc</span></div>
+<div><img src="assets/opencode.svg" alt=""><small>OpenCode Go · nak</small><h3>DeepSeek V4.1 Flash</h3><p>Edición y pruebas</p></div></div>
+<div class="shared"><i data-i="folder"></i> kommander / kommr <span>Rust + Slint</span></div>
+<div id="stages"></div><article id="stage" aria-live="polite"></article></div>
+<div id="evidence"></div>
+<p class="source">27 dic · Engram #253, #254 · commander/astra-eval/hibrido/ · neon.md, delegar, etapa2.md y cierre.md</p>
+<div class="tech"><details><summary>Qué comprueba el script antes de enviar</summary><p>Desde la app, <code>delegar</code> busca la terminal configurada y verifica el nombre de la pestaña, la carpeta, el arnés, su disponibilidad y la presencia de DeepSeek en OpenCode Go. Si una condición falla, el envío se cancela.</p><p>El envío espera hasta 180 segundos. Si se agota la espera, se consulta el estado antes de reenviar. El ejecutor devuelve hasta ocho líneas con resultado, archivos, verificaciones y pendientes. Neon revisa las líneas relevantes y me comunica el resultado.</p></details>
+<details><summary>Cuotas observadas durante el piloto</summary><p>La cuota de cinco horas usada por Neon pasó de 12 % a 14 % y después a 16 %. La semanal subió de 3 % a 4 %. El indicador de OpenCode Go mostraba 0 % al cierre. Las lecturas redondeadas incluyen otras consultas y ventanas de consumo distintas. No permiten calcular un ahorro monetario.</p></details></div>
+</section>
+<section class="chapter wrap" id="espacios"><div class="label">03 <b></b> Espacios</div>
+<h2>Dentro de Herdr<span>.</span></h2>
+<p class="lead">Cinco espacios agrupan 16 pestañas. En los 21 paneles visibles tengo 19 agentes y dos shells. Pi está configurado y hoy no tiene panel. Elegí un espacio y una pestaña para ver sus directorios.</p>
+<div class="window"><div class="titlebar"><i data-i="panels"></i> Herdr App <em>/</em> kan-main <small>Captura recreada · 28 dic 2026</small></div>
+<div class="workspace"><aside><div>Spaces <button id="plus" aria-label="Simular nuevo espacio">+</button></div><div id="folders"></div></aside><div class="work"><div id="tabs"></div><div id="panels"></div></div></div></div>
+<div class="tour"><button id="tourStart"><i data-i="play"></i> Recorrer una jornada</button><div id="guide" aria-live="polite"></div></div>
+<article id="purpose" aria-live="polite"></article>
+<details><summary>¿Por qué pueden aparecer distintas rutas?</summary><p>La carpeta del espacio es su base. Cada terminal tiene un directorio de lanzamiento y puede cambiar de carpeta después. Las pestañas nuevas heredan el directorio activo. La etiqueta lateral identifica el repositorio de la primera terminal.</p><p>En kommander, la base es <code>commander</code>. La pestaña kommX trabaja un nivel más abajo, en <code>commander/kommx</code>. Uso rutas de ejemplo para ilustrar la estructura de los proyectos.</p></details>
+<p class="source">28 dic · herdr-app ls y hc ls · Se excluye el servidor en segundo plano, sin panel.</p>
+<div class="quick" id="milestones">
+<div class="technical-heading"><h3>Cómo hice mío Herdr</h3><button id="fullHistory">Ver historia técnica ↗</button></div>
+<ol>
+<li><small>17 dic · Teclado</small><p>Empecé en el TUI con Ctrl + Espacio como prefijo y Alt + Enter para dividir la vista.</p></li>
+<li><small>22 dic · Atajos</small><p>Llevé mis atajos a la app. Con los módulos toggle-layout y worktree-key, F6 cambia la disposición de dos paneles y F7 abre el diálogo de worktrees.</p></li>
+<li><small>23 dic · Sesiones</small><p>Configuré la reanudación de los arneses y reinicié la PC. Encontré las conversaciones abiertas en sus paneles.</p></li>
+<li><small>27 dic · Carpetas</small><p>Personalicé la barra con kan-spaces. Ahora el botón + abre kan-new-space y elijo la carpeta inicial de cada espacio.</p></li>
+</ol>
+</div>
+</section>
+<section class="chapter wrap" id="experimento"><div class="label">04 <b></b> El experimento</div>
+<h2>Un pedido, cuatro miradas<span>.</span></h2>
+<p class="lead">En General / Herdr pedí el mismo informe a cuatro arneses, cada uno en su propia carpeta. Después de comparar los resultados, reuní sus mejores ideas en esta quinta versión. Elegí una portada para ver qué aportó y ampliar la captura.</p>
+<div id="covers"></div><article id="contribution" aria-live="polite"></article>
+<details><summary>Cómo se hizo la comparación</summary><p>Primero probé la versión de Codex. Después pedí otras tres propuestas en carpetas independientes. Claude había leído algunas respuestas de Codex antes de preparar la suya. Codex y Claude compararon los cuatro resultados por separado y después se contrastaron sus evaluaciones. Coincidieron en destacar la portada de Codex, el plano de Claude, las fuentes de OpenCode y la matriz de Agy.</p><p>La primera captura tenía 18 terminales. Al sumar los otros tres paneles de la pestaña Herdr se llegó a 21. Para esta síntesis volví a consultar la app. Los cuatro originales conservan los datos y el diseño de su momento.</p><p>Es un ejercicio editorial con configuraciones y modelos diferentes. No mide el rendimiento general de los arneses.</p></details>
+<p class="source">Engram #256 · General / Herdr · Capturas de los cuatro originales</p></section>
+<section class="chapter wrap" id="balance"><div class="label">05 <b></b> Balance</div>
+<h2>Qué conviene cuidar<span>.</span></h2>
+<p class="lead">La continuidad depende de tres cosas que se pueden comprobar por separado. El código tiene que poder recuperarse, las decisiones tienen que encontrarse y cada encargo tiene que llegar a la terminal correcta.</p>
+<div id="findings"></div>
+<div class="demo quick"><div><small>Segunda lectura</small><h3>Del recorrido a la configuración</h3><p>Explorá las 30 integraciones, la cronología, los atajos y la recuperación de sesiones.</p></div><button class="primary" id="more">Modo técnico <i data-i="arrow"></i></button></div>
+</section>
+<section class="chapter wrap tech" id="historia"><div class="label">06 <b></b> Historia</div><h2>De la terminal a la app<span>.</span></h2>
+<p class="lead">El recorrido de diciembre de 2026, desde los primeros atajos en el TUI hasta el selector de carpetas integrado.</p>
+<div id="timeline"></div>
+<div class="demo"><div><small>GPUI &nbsp; / &nbsp; kan-new-space</small><h3>Un espacio empieza en una carpeta.</h3><p>En la app, el botón + de Spaces y Ctrl + Shift + N abren el mismo diálogo. Probalo acá con las carpetas del laboratorio. La simulación no modifica el disco.</p></div><button id="try" class="primary">Probar el selector <i data-i="arrow"></i></button></div>
+</section>
+<section class="chapter wrap tech" id="config"><div class="label">07 <b></b> Configuración</div><h2>Bajo el capó<span>.</span></h2>
+<p class="lead">Herdr App organiza la ventana. Herdr Core mantiene las terminales. Engram guarda la memoria que cada arnés puede consultar.</p>
+<h3>Volver después de reiniciar</h3>
+<div id="recovery"></div><div id="resume"></div>
+<p class="source">Engram #233, #249 · Prueba de reinicio del 23 de diciembre</p>
+<h3>El teclado compartido</h3><p>Seleccioná una tecla para ver quién la recibe. Herdr App procesa los atajos antes de entregarlos a cada arnés.</p>
+<div id="fkeys"></div><p id="keyinfo" aria-live="polite"></p><button class="outline" id="allKeys">Buscar atajos <kbd>?</kbd></button>
+<p class="source">keys.json · atajos.md · Engram #220, #221, #222</p>
+<div id="reference"></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="../" aria-label="Pablo Kan · Volver a la portada"><img src="assets/kan.svg" alt="">pablokan</a><small>Herdr · Edición pública · 28 dic 2026</small><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="dialogTitle"><div class="titlebar"><span id="dialogTitle"></span><button id="close" aria-label="Cerrar">×</button></div><div id="content"></div></dialog>
+</html>
